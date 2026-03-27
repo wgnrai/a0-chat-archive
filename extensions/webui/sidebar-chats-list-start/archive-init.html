@@ -1,0 +1,102 @@
+<html>
+
+<head>
+  <script type="module">
+    import { store } from "/plugins/chat_archive/webui/archive-store.js";
+  </script>
+</head>
+
+<body>
+  <div x-data>
+    <template x-if="$store.chatArchive">
+      <div x-init="$store.chatArchive.init()"></div>
+    </template>
+  </div>
+
+  <style>
+    /* Archive button: remove border/box-shadow, keep spacing consistent */
+    .archive-btn {
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+    }
+
+    .archive-btn:hover {
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+    }
+
+    /* Header actions wrapper: group archive + new chat buttons together */
+    .archive-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    /* Header archive button: match #newChat (btn-icon-action) sizing */
+    #archiveChats {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      color: var(--color-text);
+      cursor: pointer;
+      padding: 0.25rem;
+      opacity: 0.6;
+      transition: opacity 0.1s ease-in-out, color 0.1s ease-in-out, filter 0.1s ease-in-out;
+    }
+
+    #archiveChats:hover {
+      opacity: 0.85;
+      filter: brightness(1.08);
+    }
+
+    #archiveChats:active {
+      opacity: 0.5;
+      filter: brightness(0.96);
+    }
+
+    #archiveChats .material-symbols-outlined {
+      color: var(--color-text);
+      font-size: 18px;
+    }
+
+    /* Drag & drop visual feedback */
+    .ca-dragging {
+      opacity: 0.4 !important;
+    }
+
+    .ca-drop-above {
+      border-top: 2px solid var(--color-primary) !important;
+    }
+
+    .ca-drop-below {
+      border-bottom: 2px solid var(--color-primary) !important;
+    }
+
+    /* Touch clone floating element */
+    .ca-touch-clone {
+      list-style: none;
+      transition: none !important;
+    }
+
+    /* Draggable cursor hint */
+    .chats-config-list > li[draggable="true"] {
+      cursor: grab;
+    }
+
+    .chats-config-list > li[draggable="true"]:active {
+      cursor: grabbing;
+    }
+
+    /* Prevent text selection during drag */
+    .chats-config-list.ca-drag-active {
+      user-select: none;
+    }
+  </style>
+</body>
+
+</html>
