@@ -7,7 +7,6 @@ from typing import Any
 _PLUGIN_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _DATA_DIR = os.path.join(_PLUGIN_DIR, "data")
 _ARCHIVE_FILE = os.path.join(_DATA_DIR, "archive.json")
-_ORDER_FILE = os.path.join(_DATA_DIR, "order.json")
 _lock = threading.Lock()
 
 
@@ -80,21 +79,3 @@ def is_archived(chat_id: str) -> bool:
 def delete_archived(chat_id: str) -> bool:
     """Permanently remove a chat from archive records. Returns True if found."""
     return unarchive_chat(chat_id)
-
-
-# ── Order operations ──────────────────────────────────────────────
-
-
-def get_order() -> list[str]:
-    """Return the saved custom order as a list of chat IDs."""
-    with _lock:
-        raw = _read_json(_ORDER_FILE)
-        if not isinstance(raw, list):
-            return []
-        return raw
-
-
-def save_order(order: list[str]) -> None:
-    """Save a custom chat order."""
-    with _lock:
-        _write_json(_ORDER_FILE, order)

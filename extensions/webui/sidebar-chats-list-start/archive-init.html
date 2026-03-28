@@ -35,7 +35,7 @@
       flex-shrink: 0;
     }
 
-    /* Header archive button: match #newChat (btn-icon-action) sizing */
+    /* Header archive button: match #newChat styling */
     #archiveChats {
       display: inline-flex;
       align-items: center;
@@ -62,39 +62,6 @@
     #archiveChats .material-symbols-outlined {
       color: var(--color-text);
       font-size: 18px;
-    }
-
-    /* Drag & drop visual feedback */
-    .ca-dragging {
-      opacity: 0.4 !important;
-    }
-
-    .ca-drop-above {
-      border-top: 2px solid var(--color-primary) !important;
-    }
-
-    .ca-drop-below {
-      border-bottom: 2px solid var(--color-primary) !important;
-    }
-
-    /* Touch clone floating element */
-    .ca-touch-clone {
-      list-style: none;
-      transition: none !important;
-    }
-
-    /* Draggable cursor hint */
-    .chats-config-list > li[draggable="true"] {
-      cursor: grab;
-    }
-
-    .chats-config-list > li[draggable="true"]:active {
-      cursor: grabbing;
-    }
-
-    /* Prevent text selection during drag */
-    .chats-config-list.ca-drag-active {
-      user-select: none;
     }
   </style>
 </body>
