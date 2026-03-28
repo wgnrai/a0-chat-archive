@@ -1,6 +1,6 @@
 import { createStore } from "/js/AlpineStore.js";
 import { callJsonApi } from "/js/api.js";
-import { justToast } from "/index.js";
+import { toastFrontendSuccess, toastFrontendError } from "/components/notifications/notification-store.js";
 
 const model = {
   /** @type {Object<string, {archived_at: number, name: string}>} */
@@ -51,11 +51,11 @@ const model = {
         this.archived = updated;
         this._filterArchivedFromContexts();
         this._scheduleInject();
-        justToast("Chat archived", "success", 1500, "chat-archive");
+        toastFrontendSuccess("Chat archived", "Chat Archive");
       }
     } catch (e) {
       console.error("[chat_archive] Failed to archive:", e);
-      justToast("Failed to archive chat", "error", 2000, "chat-archive");
+      toastFrontendError("Failed to archive chat", "Chat Archive");
     }
   },
 
@@ -68,11 +68,11 @@ const model = {
         const updated = { ...this.archived };
         delete updated[chatId];
         this.archived = updated;
-        justToast("Chat restored", "success", 1500, "chat-archive");
+        toastFrontendSuccess("Chat restored", "Chat Archive");
       }
     } catch (e) {
       console.error("[chat_archive] Failed to unarchive:", e);
-      justToast("Failed to restore chat", "error", 2000, "chat-archive");
+      toastFrontendError("Failed to restore chat", "Chat Archive");
     }
   },
 
@@ -83,10 +83,10 @@ const model = {
       const updated = { ...this.archived };
       delete updated[chatId];
       this.archived = updated;
-      justToast("Chat deleted permanently", "success", 1500, "chat-archive");
+      toastFrontendSuccess("Chat deleted permanently", "Chat Archive");
     } catch (e) {
       console.error("[chat_archive] Failed to delete:", e);
-      justToast("Failed to delete chat", "error", 2000, "chat-archive");
+      toastFrontendError("Failed to delete chat", "Chat Archive");
     }
   },
 
